@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datalatina Security Millionaire</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Sidebar - Pirámide de Premios -->
+        <aside id="prize-pyramid">
+            <div class="logo">
+                <h1>SECURITY</h1>
+                <p>MILLIONAIRE</p>
+            </div>
+            <ul id="prize-list">
+                <li data-level="10">10. Experto en Ciberseguridad</li>
+                <li data-level="9">9. Analista Senior</li>
+                <li data-level="8">8. Especialista en Riesgos</li>
+                <li data-level="7">7. Auditor de ISO 27001</li>
+                <li data-level="6">6. Consultor de Meycor</li>
+                <li data-level="5">5. Guardián de la Triada</li>
+                <li data-level="4">4. Analista de Datos</li>
+                <li data-level="3">3. Técnico de Soporte</li>
+                <li data-level="2">2. Usuario Consciente</li>
+                <li data-level="1">1. Recluta</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Pantalla de Inicio -->
+            <section id="start-screen" class="active">
+                <div class="terminal-card">
+                    <h2>Bienvenido, Agente</h2>
+                    <p>Demuestra tus conocimientos sobre la Política de Seguridad de la Información de Datalatina para completar la misión.</p>
+                    <button id="start-btn" class="neon-btn">INICIAR MISIÓN</button>
+                </div>
+            </section>
+
+            <!-- Pantalla de Juego -->
+            <section id="quiz-screen">
+                <div id="question-header">
+                    <span id="question-number">Pregunta 1/10</span>
+                    <div id="progress-bar-container">
+                        <div id="progress-bar"></div>
+                    </div>
+                </div>
+                <div id="question-container">
+                    <h2 id="question-text">¿Cargando pregunta?</h2>
+                    <div id="options-grid">
+                        <button class="option-btn" data-index="0"></button>
+                        <button class="option-btn" data-index="1"></button>
+                        <button class="option-btn" data-index="2"></button>
+                        <button class="option-btn" data-index="3"></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pantalla Final -->
+            <section id="end-screen">
+                <div class="terminal-card">
+                    <h2 id="result-title">Misión Cumplida</h2>
+                    <p id="result-message"></p>
+                    <div id="final-score">Puntaje: 0/10</div>
+                    <button id="restart-btn" class="neon-btn">REINTENTAR</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Overlay de Feedback -->
+    <div id="feedback-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

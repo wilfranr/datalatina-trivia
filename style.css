@@ -1,0 +1,263 @@
+:root {
+    --bg-dark: #0a0b10;
+    --card-bg: #161b22;
+    --neon-green: #00ff41;
+    --neon-blue: #00d4ff;
+    --neon-red: #ff3e3e;
+    --text-white: #e6edf3;
+    --text-gray: #8b949e;
+    --font-main: 'JetBrains+Mono', monospace;
+    --font-header: 'Orbitron', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: var(--font-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#game-container {
+    display: flex;
+    width: 95vw;
+    height: 90vh;
+    max-width: 1200px;
+    background: var(--card-bg);
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+/* Sidebar Styling */
+#prize-pyramid {
+    width: 300px;
+    background: #0d1117;
+    border-right: 1px solid #30363d;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo h1 {
+    font-family: var(--font-header);
+    color: var(--neon-blue);
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    font-size: 0.8rem;
+    color: var(--text-gray);
+}
+
+#prize-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+}
+
+#prize-list li {
+    padding: 0.8rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+#prize-list li.active {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--neon-blue);
+    border: 1px solid var(--neon-blue);
+    font-weight: bold;
+    transform: translateX(10px);
+}
+
+#prize-list li.completed {
+    color: var(--neon-green);
+}
+
+/* Main Content Styling */
+#main-content {
+    flex: 1;
+    position: relative;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section {
+    display: none;
+    width: 100%;
+    max-width: 700px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.terminal-card {
+    text-align: center;
+    padding: 3rem;
+    background: #0d1117;
+    border: 1px solid var(--neon-blue);
+    border-radius: 8px;
+    box-shadow: inset 0 0 15px rgba(0, 212, 255, 0.1);
+}
+
+.terminal-card h2 {
+    font-family: var(--font-header);
+    color: var(--neon-blue);
+    margin-bottom: 1.5rem;
+}
+
+/* Question Screen */
+#question-header {
+    margin-bottom: 2rem;
+}
+
+#question-number {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--neon-blue);
+    font-weight: bold;
+}
+
+#progress-bar-container {
+    height: 4px;
+    background: #30363d;
+    border-radius: 2px;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--neon-blue);
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+#question-text {
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+    min-height: 80px;
+}
+
+#options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.option-btn {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    color: var(--text-white);
+    padding: 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-btn:hover {
+    border-color: var(--neon-blue);
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.option-btn.correct {
+    background: rgba(0, 255, 65, 0.2) !important;
+    border-color: var(--neon-green) !important;
+    color: var(--neon-green);
+}
+
+.option-btn.wrong {
+    background: rgba(255, 62, 62, 0.2) !important;
+    border-color: var(--neon-red) !important;
+    color: var(--neon-red);
+}
+
+/* Buttons */
+.neon-btn {
+    background: transparent;
+    color: var(--neon-blue);
+    border: 2px solid var(--neon-blue);
+    padding: 1rem 2rem;
+    font-family: var(--font-header);
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    letter-spacing: 2px;
+}
+
+.neon-btn:hover {
+    background: var(--neon-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+/* Final Score */
+#final-score {
+    font-size: 2rem;
+    margin: 1.5rem 0;
+    color: var(--neon-green);
+    font-family: var(--font-header);
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    #game-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 95vh;
+    }
+    #prize-pyramid {
+        width: 100%;
+        height: auto;
+        padding: 1rem;
+        border-right: none;
+        border-bottom: 1px solid #30363d;
+    }
+    #prize-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+    #prize-list li {
+        white-space: nowrap;
+        padding: 0.5rem;
+    }
+    #options-grid {
+        grid-template-columns: 1fr;
+    }
+}
