@@ -141,6 +141,7 @@ function showQuestion() {
     const question = questions[currentQuestionIndex];
     questionText.textContent = question.question;
     questionNumberDisplay.textContent = `Pregunta ${currentQuestionIndex + 1}/10`;
+    currentScoreDisplay.textContent = `Puntos: ${score}`;
     
     // Update progress bar
     const progress = ((currentQuestionIndex) / questions.length) * 100;
@@ -221,5 +222,8 @@ function endGame() {
     } else {
         resultTitle.textContent = "MISIÓN FALLIDA";
         resultMessage.textContent = "Necesitas repasar la Política de Seguridad de la Información. La integridad de Datalatina depende de todos.";
+    }
+}
+.";
     }
 }

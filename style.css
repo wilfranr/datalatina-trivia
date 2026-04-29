@@ -139,11 +139,24 @@ section.active {
     margin-bottom: 2rem;
 }
 
-#question-number {
-    display: block;
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 0.5rem;
+}
+
+#question-number, #current-score {
     color: var(--neon-blue);
     font-weight: bold;
+    font-family: var(--font-header);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#current-score {
+    color: var(--neon-green);
 }
 
 #progress-bar-container {
