@@ -119,6 +119,7 @@ const progressBar = document.getElementById('progress-bar');
 const resultTitle = document.getElementById('result-title');
 const resultMessage = document.getElementById('result-message');
 const finalScoreDisplay = document.getElementById('final-score');
+const currentScoreDisplay = document.getElementById('current-score');
 
 // Initialize Game
 startBtn.addEventListener('click', startGame);
@@ -222,8 +223,5 @@ function endGame() {
     } else {
         resultTitle.textContent = "MISIÓN FALLIDA";
         resultMessage.textContent = "Necesitas repasar la Política de Seguridad de la Información. La integridad de Datalatina depende de todos.";
-    }
-}
-.";
     }
 }
